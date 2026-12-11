@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seat map | StagePass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="page">
+    <h1 id="eventTitle">Loading...</h1>
+    <p class="muted" id="eventMeta"></p>
+    <div class="message" id="messageBox" role="alert"></div>
+
+    <section class="legend">
+      <span><i class="box seat-box"></i> Available</span>
+      <span><i class="box seat-box held"></i> Held</span>
+      <span><i class="box seat-box booked"></i> Booked</span>
+      <span><i class="box seat-box selected"></i> Your pick</span>
+    </section>
+
+    <div class="stage">STAGE</div>
+    <section id="seatMap"></section>
+
+    <section class="booking-bar">
+      <div>
+        <p class="muted small" id="selectionInfo">No seats selected</p>
+        <p class="total" id="totalAmount">Total: 0.00 EGP</p>
+        <p class="timer" id="holdInfo"></p>
+      </div>
+      <div>
+        <button type="button" id="holdButton" disabled>Hold seats (10 min)</button>
+        <button type="button" id="confirmButton" disabled>Confirm booking</button>
+      </div>
+    </section>
+
+    <h2>Reviews</h2>
+    <p class="muted small">Only attendees confirmed at the door can review.</p>
+    <div id="reviewList"></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="event.js"></script>
+</body>
+</html>

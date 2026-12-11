@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | StagePass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <!-- hidden until /users/me says ADMIN. The server still checks the role on every admin request. -->
+  <main class="page" id="adminMain" hidden>
+    <h1>Admin</h1>
+    <div class="message" id="messageBox" role="alert"></div>
+
+    <section class="section">
+      <h2>Events</h2>
+      <div class="table-wrap" id="eventsTable"></div>
+    </section>
+
+    <section class="section">
+      <h2>Bookings and attendance</h2>
+      <div class="form-row">
+        <div class="input-group"><label for="bookingsEvent">Event</label><select id="bookingsEvent"></select></div>
+        <button type="button" id="loadBookings">Load bookings</button>
+        <button type="button" id="loadCapacity">Show capacity</button>
+      </div>
+      <div class="table-wrap" id="bookingsTable"></div>
+      <div class="table-wrap" id="capacityTable"></div>
+    </section>
+
+    <section class="section">
+      <h2>Create event</h2>
+      <form id="eventForm" novalidate>
+        <div class="form-row">
+          <div class="input-group"><label for="eventVenue">Venue</label><select id="eventVenue"></select></div>
+          <div class="input-group"><label for="eventTitleInput">Title</label><input type="text" id="eventTitleInput" /></div>
+          <div class="input-group"><label for="eventDateInput">Date and time</label><input type="datetime-local" id="eventDateInput" /></div>
+          <div class="input-group"><label for="eventPriceInput">Base price (EGP)</label><input type="number" id="eventPriceInput" min="0" step="0.01" /></div>
+        </div>
+        <button type="submit">Create event</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2>Create venue</h2>
+      <form id="venueForm" novalidate>
+        <div class="form-row">
+          <div class="input-group"><label for="venueName">Name</label><input type="text" id="venueName" /></div>
+          <div class="input-group"><label for="venueLocation">Location</label><input type="text" id="venueLocation" /></div>
+        </div>
+        <div class="input-group">
+          <label for="venueRows">Rows, one per line: label,tier,seats</label>
+          <textarea id="venueRows" rows="4">A,VIP,8
+B,STANDARD,10
+C,BALCONY,6</textarea>
+        </div>
+        <button type="submit">Create venue</button>
+      </form>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

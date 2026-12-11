@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in | StagePass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <form class="form-card" id="loginForm" novalidate>
+      <h1>&#127917; Log in</h1>
+      <p class="muted">Pick your seat. Hold it for 10 minutes.</p>
+      <div class="input-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="email" />
+        <span class="error" id="loginEmailErr"></span>
+      </div>
+      <div class="input-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" />
+        <span class="error" id="loginPassErr"></span>
+      </div>
+      <button type="submit">Log in</button>
+      <p class="switch">No account? <a href="signup.html">Sign up</a></p>
+    </form>
+  </main>
+  <script src="config.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
