@@ -2,6 +2,16 @@ const list = document.getElementById('eventList');
 
 buildNavbar('events');
 
+// Draw the small seat graphic in the banner (6 VIP, 8 STANDARD, 10 BALCONY seats).
+document.querySelectorAll('.hero-row').forEach((row) => {
+  const count = Number(row.dataset.count);
+  for (let i = 0; i < count; i++) {
+    const seat = document.createElement('i');
+    seat.style.animationDelay = (i * 60) + 'ms';
+    row.appendChild(seat);
+  }
+});
+
 async function loadEvents() {
   list.innerHTML = '<p class="muted">Loading events...</p>';
   try {
@@ -20,9 +30,8 @@ async function loadEvents() {
       const card = document.createElement('article');
       card.className = 'card';
       card.style.animationDelay = (index * 80) + 'ms';
-      // photo placeholder: see .photo-0 ... .photo-3 in style.css to add real photos
       card.innerHTML =
-        '<div class="photo photo-' + (ev.id % 4) + '">Event photo</div>' +
+        '<div class="photo-wrap"></div>' +
         '<div class="card-body">' +
         '<span class="badge badge-' + esc(ev.status) + '">' + esc(ev.status) + '</span>' +
         '<h3>' + esc(ev.title) + '</h3>' +
@@ -32,6 +41,20 @@ async function loadEvents() {
         '<p class="muted small">' + esc(ev.available_seats) + ' seats free</p>' +
         '<a class="button-link" href="event.html?id=' + encodeURIComponent(ev.id) + '">View seat map</a>' +
         '</div>';
+
+      // Event photo: images/event-<id>.jpg. If the file is missing, show the gradient placeholder.
+      const wrap = card.querySelector('.photo-wrap');
+      const img = document.createElement('img');
+      img.className = 'card-img';
+      img.alt = ev.title + ' photo';
+      img.addEventListener('error', () => {
+        img.remove();
+        wrap.classList.add('photo', 'photo-' + (Number(ev.id) % 4));
+        wrap.textContent = 'Event photo';
+      });
+      img.src = 'images/event-' + Number(ev.id) + '.jpg';
+      wrap.appendChild(img);
+
       list.appendChild(card);
     });
   } catch (err) {

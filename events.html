@@ -9,10 +9,17 @@
 <body>
   <header class="navbar" id="navbar"></header>
   <main class="page">
-    <section class="hero">
-      <h1>Your seat. Your price tier. Held for 10 minutes.</h1>
-      <p class="muted">Choose VIP, Standard or Balcony seats on the map, then confirm.</p>
+    <!-- Visual banner: stage, three seat tiers, and a 10 minute clock. Background photo: images/hero.jpg -->
+    <section class="hero" role="img" aria-label="Choose seats in VIP, Standard or Balcony. Seats are held for ten minutes.">
+      <div class="hero-map">
+        <div class="hero-stage">STAGE</div>
+        <div class="hero-row" data-tier="vip" data-count="6"><span>VIP</span></div>
+        <div class="hero-row" data-tier="standard" data-count="8"><span>STANDARD</span></div>
+        <div class="hero-row" data-tier="balcony" data-count="10"><span>BALCONY</span></div>
+      </div>
+      <div class="hero-clock">10:00</div>
     </section>
+
     <h2>Upcoming events</h2>
     <section class="grid" id="eventList"></section>
   </main>
